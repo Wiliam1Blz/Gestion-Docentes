@@ -1,8 +1,3 @@
-"""Funciones de análisis descriptivo para Gestión Docente.
-
-No toma decisiones sobre personas ni predice sanciones, contratación o desempeño.
-Trabaja únicamente con los datos agregados o anonimizados que reciba.
-"""
 from statistics import mean
 
 

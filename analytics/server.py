@@ -1,4 +1,3 @@
-"""API opcional de análisis descriptivo. Ejecutar: python server.py"""
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
