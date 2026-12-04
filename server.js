@@ -13,7 +13,6 @@ const { buildZip } = require('./lib/zip');
 
 // Configuración básica (se puede cambiar con variables de entorno)
 const PORT = Number(process.env.PORT) || 3000;
-const CLAVE_INICIAL = process.env.CLAVE_DEMO || 'Certus2026!';
 const PUBLIC = path.join(__dirname, 'public');
 
 const { DOMINIO, str, num, fecha, correoInstitucional, HttpError, bad, clean, periodoOk } = require('./lib/validaciones');
@@ -29,8 +28,7 @@ const {
     resultado,
     inscritosCap,
 } = require('./lib/consultas')({ db, REGLAS, crypto, fecha, HttpError });
-
-//Router
+// Router
 const routes = [];
 // Registra una ruta: método, patrón (con :id), roles permitidos y la función que responde
 function route(method, pattern, roles, handler) {
@@ -57,7 +55,7 @@ function misDatos(user, docenteId) {
     if (user.rol === 'docente' && user.docente_id !== Number(docenteId)) throw new HttpError(403, 'Solo puedes ver tu propia información.');
 }
 
-// Autenticación
+// ---- Autenticación
 // Guarda los intentos fallidos de login por IP + correo (en memoria)
 const intentos = new Map();
 route('POST', '/api/auth/login', PUBLIC_ROUTE, async (c) => {
@@ -133,7 +131,6 @@ route('POST', '/api/auth/cambiar-clave', ANY, async (c) => {
 const ctx = {
     ADMIN,
     ANY,
-    CLAVE_INICIAL,
     HttpError,
     PUBLIC_ROUTE,
     R,
@@ -193,7 +190,7 @@ require('./lib/rutas-reportes')({
 // Registro de actividad (últimos 200 movimientos), solo para admin
 route('GET', '/api/auditoria', ADMIN, async () => db.prepare('SELECT * FROM auditoria ORDER BY id DESC LIMIT 200').all());
 
-// ------------------------------------------------------------------ Servidor
+// Servidor
 // Tipos de archivo para los estáticos
 const MIME = {
     '.html': 'text/html; charset=utf-8',
@@ -300,8 +297,9 @@ const server = http.createServer(async (req, res) => {
         }
         // (el chequeo startsWith evita salirse de la carpeta public)
         // archivos estáticos
-        let f = path.normalize(path.join(PUBLIC, p === '/' ? 'index.html' : p));
-        if (!f.startsWith(PUBLIC)) {
+        let f = path.resolve(PUBLIC, '.' + (p === '/' ? '/index.html' : p));
+        const relativo = path.relative(PUBLIC, f);
+        if (relativo.startsWith('..') || path.isAbsolute(relativo)) {
             res.writeHead(403);
             return res.end();
         }
@@ -319,13 +317,18 @@ const server = http.createServer(async (req, res) => {
         json(res, 500, { error: 'Algo salió mal de nuestro lado. Inténtalo de nuevo.' });
     }
 });
+// En producción no se permite iniciar con la clave demo predeterminada.
+if (process.env.NODE_ENV === 'production' && !process.env.CLAVE_DEMO) {
+    console.error('Falta configurar CLAVE_DEMO en producción.');
+    process.exit(1);
+}
 // Primero se conecta a MySQL (crea la base y las tablas si faltan) y recién entonces se abre el puerto
 init()
     .then(() => {
         server.listen(PORT, () => {
             console.log(`\n  CERTUS · Gestión Docente listo en http://localhost:${PORT}`);
             console.log(`  Base de datos MySQL: ${CFG.database} en ${CFG.host}:${CFG.port}`);
-            console.log(`  Dominio institucional: @${DOMINIO}  ·  Clave de demostración: ${CLAVE_INICIAL}\n`);
+            console.log(`  Dominio institucional: @${DOMINIO}\n`);
         });
     })
     .catch((e) => {

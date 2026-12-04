@@ -1,6 +1,6 @@
 // vistas-capacitaciones.js - parte del frontend de Gestión Docente CERTUS: vistas de capacitaciones, monitoreo, reportes y actividad.
 'use strict';
-/*  Capacitaciones */
+/* Capacitaciones */
 // lista de capacitaciones con chips de filtro
 let capFiltro = 'todas';
 async function vCapacitaciones() {
@@ -88,7 +88,7 @@ ${c.inscritos.length
         }`);
 }
 
-/* Monitoreo */
+/*  Monitoreo */
 // monitoreo del cumplimiento de capacitaciones obligatorias
 const MON = { sede: '', estado: '' };
 async function vMonitoreo() {

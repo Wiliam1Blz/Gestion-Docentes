@@ -1,3 +1,13 @@
 node_modules/
 .env
 data/secret.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Copias de seguridad
+backups/
+*.sql.gz

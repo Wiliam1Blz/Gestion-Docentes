@@ -1,6 +1,6 @@
-// base.js - parte del frontend de Gestión Docente CERTUS
+// base.js - parte del frontend de Gestión Docente CERTUS: utilidades, diálogos/formularios y piezas visuales (iconos, insignias, barras).
 'use strict';
-/*Utilidades */
+/* Utilidades */
 // atajo para querySelector
 const $ = (s, el = document) => el.querySelector(s);
 // escapa el texto para que no se meta HTML raro (seguridad)
@@ -83,7 +83,7 @@ function toast(msg, type = '') {
 }
 const fail = (e) => toast(e.message, 'err');
 
-/* ============================================================ Diálogos y formularios */
+/*  Diálogos y formularios */
 const dlg = () => $('#dlg');
 // abre y cierra la ventana emergente (modal)
 function openDlg(html) {
@@ -161,7 +161,7 @@ function confirmar(titulo, texto, label = 'Sí, continuar', peligro = false) {
     });
 }
 
-/* Piezas visuales */
+/*  Piezas visuales */
 // iconos en SVG
 const ICON = {
     home: '<rect width="7" height="9" x="3" y="3" rx="1.5"/><rect width="7" height="5" x="14" y="3" rx="1.5"/><rect width="7" height="9" x="14" y="12" rx="1.5"/><rect width="7" height="5" x="3" y="16" rx="1.5"/>',

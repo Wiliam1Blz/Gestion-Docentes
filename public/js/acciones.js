@@ -1,6 +1,6 @@
-// Los archivos se cargan en orden desde index.html (base, sesion, vistas..., acciones) y comparten las mismas funciones.
+// acciones.js - parte del frontend de Gestión Docente CERTUS: formularios y botones (clics) y arranque de la app.
 'use strict';
-/* Acciones */
+/*  Acciones */
 // periodos disponibles en los formularios
 const PERIODOS = ['2026-II', '2026-I', '2025-II', '2025-I', '2024-II'];
 // acciones de los botones (se identifican con data-act en el HTML)
@@ -234,7 +234,7 @@ const ACT = {
 document.addEventListener('click', (e) => {
     const t = e.target;
     if (t.closest('[data-close]')) return closeDlg();
-    // Gestión Docente / Supervisión / Docente: solo marcan el perfil. No rellenan correo ni contraseña:
+
     // los escribe la persona (el navegador puede guardarlos y "Recordar mi sesión" guarda el correo).
     const rolBtn = t.closest('[data-rol]');
     if (rolBtn) {

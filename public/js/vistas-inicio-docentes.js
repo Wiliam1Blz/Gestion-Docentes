@@ -44,7 +44,7 @@ ${r.obligatorias_total ? `<div class="card" style="margin-bottom:16px"><h2 style
 <div class="actions" style="margin-top:14px">${d.constancias.length > 1 ? dlBtn(`/api/docentes/${d.docente.id}/constancias.zip`, `Descargar las ${d.constancias.length} constancias (ZIP)`, 'primary') : ''}${dlBtn(`/api/docentes/${d.docente.id}/ficha.pdf`, 'Descargar mi ficha completa')}</div></div></div>`);
 }
 
-/* ============================================================ Docentes */
+/* Docentes */
 // lista de docentes con filtros
 let FILT = { sedes: [], programas: [] };
 const optsDoc = () => ({ sede: FILT.sedes, programa: FILT.programas });
@@ -177,5 +177,5 @@ async function vFicha(id, tab) {
 <nav class="tabs" aria-label="Secciones de la ficha">${tabs.map(([k, l]) => `<a href="#/docentes/${id}/${k}" ${k === tab ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>${body}`);
     CTX.ficha = f;
 }
-// guarda datos de la vista actual para usarlos en las acciones
+// guarda datos de la vista actual
 const CTX = {};

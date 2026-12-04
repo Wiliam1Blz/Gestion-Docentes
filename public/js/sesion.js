@@ -144,7 +144,7 @@ function pintarNav(seccion) {
     $('#side').classList.remove('open');
 }
 
-/* Enrutador */
+/* ============================================================ Enrutador */
 // enrutador: según el # de la URL muestra una vista u otra
 async function render() {
     if (!S.user) return renderLogin();
