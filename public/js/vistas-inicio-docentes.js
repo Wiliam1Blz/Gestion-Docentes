@@ -1,7 +1,6 @@
 // vistas-inicio-docentes.js - parte del frontend de Gestión Docente CERTUS: vistas de inicio (panel) y docentes (lista y ficha).
-// Los archivos se cargan en orden desde index.html (base, sesion, vistas..., acciones) y comparten las mismas funciones.
 'use strict';
-/* ============================================================ Inicio */
+/* Inicio */
 // dashboard para admin y supervisión (alertas, indicadores y gráficos)
 async function vInicio() {
     const d = await api('/api/dashboard');
@@ -118,22 +117,22 @@ async function vFicha(id, tab) {
   <div class="card stat"><div class="v">${r.horas_aprobadas}<small> h</small></div><div class="l">Horas de capacitación</div></div></div>
   ${r.cumplimiento ? `<div class="note ${r.cumplimiento === 'al_dia' ? 'ok' : ''}">Capacitaciones obligatorias: <b>${r.obligatorias_aprobadas} de ${r.obligatorias_total}</b> aprobadas. ${r.faltantes.length ? 'Pendiente: ' + r.faltantes.map(esc).join('; ') + '.' : '¡Está al día!'}</div>` : ''}
   <div class="card"><h2>Datos personales y laborales</h2><div class="kv">${[
-      ['DNI', d.dni],
-      ['Correo institucional', d.email],
-      ['Teléfono', d.telefono],
-      ['Fecha de nacimiento', fmtDate(d.fecha_nacimiento)],
-      ['Dirección', d.direccion],
-      ['Sede', d.sede],
-      ['Programa', d.programa],
-      ['Categoría', d.categoria],
-      ['Grado académico', d.grado_academico],
-      ['Especialidad', d.especialidad],
-      ['Fecha de ingreso', fmtDate(d.fecha_ingreso)],
-  ]
-      .map(([k, v]) => `<div><span>${k}</span>${esc(v || '—')}</div>`)
-      .join(
-          '',
-      )}</div>${d.observaciones ? `<p style="margin-bottom:0"><span class="muted small">OBSERVACIONES</span><br>${esc(d.observaciones)}</p>` : ''}</div>`;
+                ['DNI', d.dni],
+                ['Correo institucional', d.email],
+                ['Teléfono', d.telefono],
+                ['Fecha de nacimiento', fmtDate(d.fecha_nacimiento)],
+                ['Dirección', d.direccion],
+                ['Sede', d.sede],
+                ['Programa', d.programa],
+                ['Categoría', d.categoria],
+                ['Grado académico', d.grado_academico],
+                ['Especialidad', d.especialidad],
+                ['Fecha de ingreso', fmtDate(d.fecha_ingreso)],
+            ]
+                .map(([k, v]) => `<div><span>${k}</span>${esc(v || '—')}</div>`)
+                .join(
+                    '',
+                )}</div>${d.observaciones ? `<p style="margin-bottom:0"><span class="muted small">OBSERVACIONES</span><br>${esc(d.observaciones)}</p>` : ''}</div>`;
     } else if (tab === 'evaluaciones') {
         body =
             `<div class="actions" style="justify-content:flex-end;margin-bottom:12px">${isStaff() ? add('add-eval', 'Registrar evaluación') : ''}</div>` +
@@ -151,25 +150,25 @@ async function vFicha(id, tab) {
             `<div class="actions" style="justify-content:flex-end;margin-bottom:12px">${isStaff() ? add('add-sup', 'Registrar supervisión') : ''}</div>` +
             (f.supervisiones.length
                 ? f.supervisiones
-                      .map(
-                          (
-                              s,
-                          ) => `<article class="sup"><h3><span>${esc(s.curso)} <span class="muted small" style="font-family:var(--sans)">· ${fmtDate(s.fecha)}</span></span>${scoreBadge(s.puntaje)}</h3>
+                    .map(
+                        (
+                            s,
+                        ) => `<article class="sup"><h3><span>${esc(s.curso)} <span class="muted small" style="font-family:var(--sans)">· ${fmtDate(s.fecha)}</span></span>${scoreBadge(s.puntaje)}</h3>
   <p class="small muted" style="margin:2px 0 0">Visita de ${esc(s.supervisor)}</p><dl><dt>Fortalezas</dt><dd>${esc(s.fortalezas || '—')}</dd><dt>Oportunidades de mejora</dt><dd>${esc(s.oportunidades || '—')}</dd><dt>Compromisos</dt><dd>${esc(s.compromisos || '—')}</dd></dl>
   ${isAdmin() ? `<div style="text-align:right"><button class="btn sm danger" data-act="del" data-tipo="supervisiones" data-id="${s.id}">Quitar</button></div>` : ''}</article>`,
-                      )
-                      .join('')
+                    )
+                    .join('')
                 : `<div class="card">${empty('Sin visitas de supervisión', 'Cuando se acompañe una clase, el feedback quedará aquí.')}</div>`);
     } else {
         body = f.capacitaciones.length
             ? `<div class="table-wrap"><table><thead><tr><th>Capacitación</th><th>Horas</th><th>Asistencia</th><th>Nota</th><th>Estado</th><th>Constancia</th></tr></thead><tbody>${f.capacitaciones
-                  .map(
-                      (
-                          c,
-                      ) => `<tr><td><a href="#/capacitaciones/${c.capacitacion_id}"><b>${esc(c.titulo)}</b></a> ${c.obligatoria ? badge('Obligatoria', 'b-warn') : ''}<br><span class="muted small">${fmtDate(c.fecha_inicio)} – ${fmtDate(c.fecha_fin)}</span></td><td>${c.horas}</td><td>${c.asistencia != null ? Math.round(c.asistencia) + '%' : '—'}</td><td>${c.nota ?? '—'}</td><td>${bInsc(c.estado)}</td>
+                .map(
+                    (
+                        c,
+                    ) => `<tr><td><a href="#/capacitaciones/${c.capacitacion_id}"><b>${esc(c.titulo)}</b></a> ${c.obligatoria ? badge('Obligatoria', 'b-warn') : ''}<br><span class="muted small">${fmtDate(c.fecha_inicio)} – ${fmtDate(c.fecha_fin)}</span></td><td>${c.horas}</td><td>${c.asistencia != null ? Math.round(c.asistencia) + '%' : '—'}</td><td>${c.nota ?? '—'}</td><td>${bInsc(c.estado)}</td>
   <td>${c.constancia_codigo ? dlBtn(`/api/inscripciones/${c.inscripcion_id}/constancia.pdf`, 'PDF', 'sm') : c.estado === 'aprobado' && isAdmin() ? `<button class="btn sm primary" data-act="emitir" data-id="${c.inscripcion_id}">Emitir</button>` : '<span class="muted">—</span>'}</td></tr>`,
-                  )
-                  .join('')}</tbody></table></div>`
+                )
+                .join('')}</tbody></table></div>`
             : `<div class="card">${empty('Sin capacitaciones todavía', isStaff() ? 'Inscríbelo desde la sección Capacitaciones.' : 'Revisa las capacitaciones disponibles.')}</div>`;
     }
     view(`${isStaff() ? '<p style="margin:0 0 10px"><a href="#/docentes">← Volver a docentes</a></p>' : ''}

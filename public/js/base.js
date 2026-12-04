@@ -1,7 +1,6 @@
-// base.js - parte del frontend de Gestión Docente CERTUS: utilidades, diálogos/formularios y piezas visuales (iconos, insignias, barras).
-// Los archivos se cargan en orden desde index.html (base, sesion, vistas..., acciones) y comparten las mismas funciones.
+// base.js - parte del frontend de Gestión Docente CERTUS
 'use strict';
-/* ============================================================ Utilidades */
+/*Utilidades */
 // atajo para querySelector
 const $ = (s, el = document) => el.querySelector(s);
 // escapa el texto para que no se meta HTML raro (seguridad)
@@ -11,14 +10,14 @@ const S = { token: null, user: null };
 try {
     S.token = sessionStorage.getItem('tk');
     S.user = JSON.parse(sessionStorage.getItem('us') || 'null');
-} catch {}
+} catch { }
 // guarda o borra la sesión en sessionStorage
 const saveSession = () => {
     try {
         S.token
             ? (sessionStorage.setItem('tk', S.token), sessionStorage.setItem('us', JSON.stringify(S.user)))
             : (sessionStorage.removeItem('tk'), sessionStorage.removeItem('us'));
-    } catch {}
+    } catch { }
 };
 // helpers para saber el rol del usuario
 const isAdmin = () => S.user?.rol === 'admin';
@@ -162,7 +161,7 @@ function confirmar(titulo, texto, label = 'Sí, continuar', peligro = false) {
     });
 }
 
-/* ============================================================ Piezas visuales */
+/* Piezas visuales */
 // iconos en SVG
 const ICON = {
     home: '<rect width="7" height="9" x="3" y="3" rx="1.5"/><rect width="7" height="5" x="14" y="3" rx="1.5"/><rect width="7" height="9" x="14" y="12" rx="1.5"/><rect width="7" height="5" x="3" y="16" rx="1.5"/>',

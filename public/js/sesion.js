@@ -1,4 +1,6 @@
+// sesion.js - parte del frontend de Gestión Docente CERTUS: sesión (login, menú lateral) y enrutador de vistas.
 'use strict';
+/* Sesión y estructura */
 // cierra sesión y vuelve al login
 function logout() {
     S.token = null;
@@ -141,7 +143,9 @@ function pintarNav(seccion) {
         .join('');
     $('#side').classList.remove('open');
 }
-// enrutador
+
+/* Enrutador */
+// enrutador: según el # de la URL muestra una vista u otra
 async function render() {
     if (!S.user) return renderLogin();
     const [sec = 'inicio', a, b] = location.hash.replace(/^#\/?/, '').split('/');

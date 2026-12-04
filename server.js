@@ -29,18 +29,19 @@ const {
     resultado,
     inscritosCap,
 } = require('./lib/consultas')({ db, REGLAS, crypto, fecha, HttpError });
-// ------------------------------------------------------------------ Router
+
+//Router
 const routes = [];
 // Registra una ruta: método, patrón (con :id), roles permitidos y la función que responde
 function route(method, pattern, roles, handler) {
     const keys = [];
     const rx = new RegExp(
         '^' +
-            pattern.replace(/:(\w+)/g, (_, k) => {
-                keys.push(k);
-                return '([^/]+)';
-            }) +
-            '$',
+        pattern.replace(/:(\w+)/g, (_, k) => {
+            keys.push(k);
+            return '([^/]+)';
+        }) +
+        '$',
     );
     routes.push({ method, rx, keys, roles, handler });
 }
@@ -56,7 +57,7 @@ function misDatos(user, docenteId) {
     if (user.rol === 'docente' && user.docente_id !== Number(docenteId)) throw new HttpError(403, 'Solo puedes ver tu propia información.');
 }
 
-// ---- Autenticación
+// Autenticación
 // Guarda los intentos fallidos de login por IP + correo (en memoria)
 const intentos = new Map();
 route('POST', '/api/auth/login', PUBLIC_ROUTE, async (c) => {

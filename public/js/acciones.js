@@ -1,7 +1,6 @@
-// acciones.js - parte del frontend de Gestión Docente CERTUS: formularios y botones (clics) y arranque de la app.
 // Los archivos se cargan en orden desde index.html (base, sesion, vistas..., acciones) y comparten las mismas funciones.
 'use strict';
-/* ============================================================ Acciones */
+/* Acciones */
 // periodos disponibles en los formularios
 const PERIODOS = ['2026-II', '2026-I', '2025-II', '2025-I', '2024-II'];
 // acciones de los botones (se identifican con data-act en el HTML)
@@ -193,8 +192,8 @@ const ACT = {
             r.estado === 'aprobado'
                 ? 'Guardado: aprobó. Ya puedes emitir su constancia.'
                 : r.estado === 'desaprobado'
-                  ? 'Guardado: no alcanzó los mínimos para aprobar.'
-                  : 'Guardado. Falta asistencia o nota para calcular el resultado.',
+                    ? 'Guardado: no alcanzó los mínimos para aprobar.'
+                    : 'Guardado. Falta asistencia o nota para calcular el resultado.',
             'ok',
         );
         if (r.constancia_anulada) toast('Se anuló su constancia porque el resultado ya no es aprobado.', 'err');
@@ -255,4 +254,4 @@ document.addEventListener('click', (e) => {
 // al arrancar: cambia la vista cuando cambia el # y se dibuja la app
 window.addEventListener('hashchange', render);
 renderApp();
-if (S.token && S.user) api('/api/auth/me').catch(() => {});
+if (S.token && S.user) api('/api/auth/me').catch(() => { });
