@@ -1,4 +1,4 @@
-# CERTUS · Gestión Docente
+Gestión Docente- Desarrollo
 
 Aplicación web responsiva (prototipo) para gestionar el **legajo docente**: datos personales, evaluaciones por semestre, encuestas, supervisión de clases,
 capacitaciones, reportes descargables y **constancias verificables**.
